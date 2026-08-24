@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+"use client";
 
-import { Link } from "react-router-dom";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
 
 import { close, logo, menu } from "../assets";
 import { navLinks } from "../constants";
@@ -32,19 +34,19 @@ const Navbar = () => {
         >
             <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
                 <Link
-                    to="/"
+                    href="/"
                     className="flex items-center gap-2"
                     onClick={() => {
                         setActive("");
                         window.scrollTo(0, 0);
                     }}
                 >
-                    <img
+                    <Image
                         src={logo}
                         alt="logo"
                         className="h-9 w-9 object-contain"
                     />
-                    <p className="myname flex cursor-pointer text-[30px]">
+                    <p className="myname flex cursor-pointer text-4xl">
                         Vince Porter
                     </p>
                 </Link>
@@ -54,9 +56,9 @@ const Navbar = () => {
                             key={nav.id}
                             className={`${
                                 active === nav.title
-                                    ? "text-white"
+                                    ? "text-secondary-highlight"
                                     : "text-secondary"
-                            } cursor-pointer text-[18px] font-medium hover:text-white`}
+                            } text-4 text-secondary hover:text-secondary-highlight cursor-pointer`}
                             onClick={() => setActive(nav.title)}
                         >
                             <a href={`#${nav.id}`}>{nav.title}</a>
@@ -64,27 +66,27 @@ const Navbar = () => {
                     ))}
                 </ul>
                 <div className="flex flex-1 items-center justify-end sm:hidden">
-                    <img
+                    <Image
                         src={toggle ? close : menu}
                         alt="menu"
-                        className="h-[28px] w-[28px] object-contain"
+                        className="h-7 w-7 object-contain"
                         onClick={() => setToggle(!toggle)}
                     />
 
                     <div
                         className={`${
                             !toggle ? "hidden" : "flex"
-                        } black-gradient absolute top-20 right-0 z-10 mx-4 my-2 min-w-[140px] rounded-xl p-6`}
+                        } black-gradient absolute top-20 right-0 z-10 mx-4 my-2 min-w-35 rounded-xl p-6`}
                     >
                         <ul className="flex flex-1 list-none flex-col items-center justify-end gap-4">
                             {navLinks.map((nav) => (
                                 <li
                                     key={nav.id}
-                                    className={`font-poppins cursor-pointer text-[16px] font-medium ${
+                                    className={`${
                                         active === nav.title
-                                            ? "text-white"
+                                            ? "text-secondary-highlight"
                                             : "text-secondary"
-                                    }`}
+                                    } text-4 text-secondary hover:text-secondary-highlight cursor-pointer`}
                                     onClick={() => {
                                         setToggle(!toggle);
                                         setActive(nav.title);

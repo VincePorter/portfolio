@@ -1,7 +1,7 @@
 # Setup
 First, run;
 ```code
-npm install
+npm install --legacy-peer-deps
 ```
 Then, run;
 ```code
